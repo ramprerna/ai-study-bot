@@ -28,9 +28,7 @@ def get_embedding(text):
 @app.post("/upload-module")
 async def upload_module(file: UploadFile = File(...), module_name: str = Form(...), subject: str = Form("General"), class_name: str = Form("")):
     content = await file.read()
-    file_path = f"modules/{uuid.uuid4()}_{file.filename}"
-    supabase.storage.from_("modules").upload(file_path, content, {"content-type":"application/pdf", "upsert": "true"})
-    file_url = supabase.storage.from_("modules").get_public_url(file_path)
+   file_url = ""
     reader = PdfReader(io.BytesIO(content))
     full_text = ""
     for i, page in enumerate(reader.pages):
