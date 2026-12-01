@@ -1,3 +1,4 @@
+import httpx
 import os, uuid, io
 from fastapi import FastAPI, UploadFile, File, Form
 from fastapi.middleware.cors import CORSMiddleware
