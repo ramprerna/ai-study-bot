@@ -26,7 +26,7 @@ def chunk_text(text, size=800, overlap=100):
     return [c for c in chunks if len(c.strip()) > 50]
 
 def get_embedding(text):
-    r = genai.embed_content(model="models/text-embedding-004", content=text)
+    r = genai.embed_content(model="models/gemini-embedding-001", content=text)
     return r['embedding']
 
 @app.post("/upload-module")
