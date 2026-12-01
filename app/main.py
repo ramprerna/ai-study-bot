@@ -33,7 +33,9 @@ async def upload_module(file: UploadFile = File(...), module_name: str = Form(..
     for i, page in enumerate(reader.pages):
         t = page.extract_text() or ""
         full_text += f"\n[Page {i+1}] {t}"
-    mod = supabase.table("modules").insert({"name": module_name, "subject": subject, "class_name": class_name, "file_url": file_url, "total_pages": len(reader.pages)}).execute().data[0]
+    headers = {"apikey": os.getenv("SUPABASE_SERVICE_KEY"), "Authorization": f"Bearer {os.getenv('SUPABASE_SERVICE_KEY')}", "Content-Type": "application/json", "Prefer": "return=representation"}
+r = httpx.post(f"{os.getenv('SUPABASE_URL')}/rest/v1/modules", headers=headers, json={"name": module_name, "subject": subject, "class_name": class_name, "file_url": file_url, "total_pages": len(reader.pages)})
+mod = r.json()[0]
     module_id = mod["id"]
     chunks = chunk_text(full_text)
     rows = []
