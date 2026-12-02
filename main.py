@@ -24,7 +24,7 @@ SB_ANON=(os.getenv('SUPABASE_PUBLISHABLE_KEY') or os.getenv('SUPABASE_ANON_KEY')
 model=None
 if GENAI_OK and GEMINI_KEY:
     genai.configure(api_key=GEMINI_KEY)
-    model=genai.GenerativeModel('gemini-3.8-flash')
+    model=genai.GenerativeModel('gemini-2.5-flash-lite')
 def get_sb():
     if not SB_OK or not SB_URL: return None
     k=SB_SERVICE or SB_ANON
@@ -87,7 +87,7 @@ async def askfn(question: str = Form(...)):
         ctx=''
         if sb:
             try:
-                rr=sb.table('module_chunks').select('content').limit(5).execute()
+                rr=sb.table('module_chunks').select('content').limit(2).execute()
                 ctx='\n'.join([(x.get('content') or '')[:800] for x in (rr.data or [])])
             except: ctx=''
         if model is None: return {'answer':'Gemini key nahi mili'}
