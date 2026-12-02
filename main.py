@@ -185,6 +185,10 @@ async def list_modules():
         r = await client.get(f"{SUPABASE_URL}/rest/v1/modules?order=created_at.desc", headers=headers())
         return r.json()
 
+@app.get("/pwa", response_class=HTMLResponse)
+def pwa():
+    return PWA_HTML
+
 @app.get("/", response_class=HTMLResponse)
-async def root():
+def home():
     return PWA_HTML
