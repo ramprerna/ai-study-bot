@@ -24,7 +24,7 @@ SB_ANON=(os.getenv('SUPABASE_PUBLISHABLE_KEY') or os.getenv('SUPABASE_ANON_KEY')
 model=None
 if GENAI_OK and GEMINI_KEY:
     genai.configure(api_key=GEMINI_KEY)
-    model=genai.GenerativeModel('gemini-2.0-flash')
+    model=genai.GenerativeModel('gemini-3.8-flash')
 def get_sb():
     if not SB_OK or not SB_URL: return None
     k=SB_SERVICE or SB_ANON
