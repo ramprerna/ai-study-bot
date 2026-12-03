@@ -70,7 +70,7 @@ async def upl(file: UploadFile = File(...), subject: str = Form('General'), clas
         except:
             rd=PdfReader(io.BytesIO(data))
             for pg in rd.pages: txt+=(pg.extract_text() or '')+'\n'
-        ins=sb.table('modules').insert({'name':file.filename,'subject':subject}).execute()
+        ins=sb.table('modules').insert({'name':file.filename,'subject':subject,'class_name':class_name,'file_url':'','language':language}).execute()
         mid=ins.data[0]['id'] if ins.data else None
         chs=[{'module_id':mid,'content':txt[i:i+2000]} for i in range(0,min(len(txt),16000),2000)]
         try: sb.table('module_chunks').insert(chs).execute()
