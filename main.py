@@ -24,7 +24,7 @@ SB_ANON=(os.getenv('SUPABASE_PUBLISHABLE_KEY') or os.getenv('SUPABASE_ANON_KEY')
 model=None
 if GENAI_OK and GEMINI_KEY:
     genai.configure(api_key=GEMINI_KEY)
-    model=genai.GenerativeModel('gemini-2.0-flash')
+    model=genai.GenerativeModel('gemini-3.8-flash')
 def get_sb():
     if not SB_OK or not SB_URL: return None
     k=SB_SERVICE or SB_ANON
@@ -70,7 +70,7 @@ async def upl(file: UploadFile = File(...), subject: str = Form('General'), clas
         except:
             rd=PdfReader(io.BytesIO(data))
             for pg in rd.pages: txt+=(pg.extract_text() or '')+'\n'
-        ins=sb.table('modules').insert({'title':file.filename,'subject':subject,'class_name':class_name,'language':language}).execute()
+        ins=sb.table('modules').insert({'name':file.filename,'subject':subject,'class_name':class_name,'file_url':'','language':language}).execute()
         mid=ins.data[0]['id'] if ins.data else None
         chs=[{'module_id':mid,'content':txt[i:i+2000]} for i in range(0,min(len(txt),16000),2000)]
         try: sb.table('module_chunks').insert(chs).execute()
@@ -87,7 +87,7 @@ async def askfn(question: str = Form(...), language: str = Form('Hinglish')):
         ctx=''
         if sb:
             try:
-                rr=sb.table('module_chunks').select('content').limit(5).execute()
+                rr=sb.table('module_chunks').select('content').order('created_at', desc=True).limit(2).execute()
                 ctx='\n'.join([(x.get('content') or '')[:800] for x in (rr.data or [])])
             except: ctx=''
         if model is None: return {'answer':'Gemini key nahi mili'}
