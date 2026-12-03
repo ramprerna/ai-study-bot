@@ -87,11 +87,11 @@ async def askfn(question: str = Form(...)):
         ctx=''
         if sb:
             try:
-                rr=sb.table('module_chunks').select('content').limit(2).execute()
+                rr=sb.table('module_chunks').select('content').order('created_at', desc=True).limit(2).execute()
                 ctx='\n'.join([(x.get('content') or '')[:800] for x in (rr.data or [])])
             except: ctx=''
         if model is None: return {'answer':'Gemini key nahi mili'}
-        p='Tum best teacher ho. Simple Hindi/Hinglish me samjhao. Sawal: '+question+' Book content: '+ctx[:3000]+' Format: Definition, Key Points, Example, Practice. Aasan bhasha.'
+        p='Tum best teacher ho. Simple Hindi/Hinglish me samjhao. Sawal: '+question+' Book content: '+ctx[:3000]+' Agar book content sawal se match kare to usse jawab do, warna apne knowledge se jawab do. Mismatch ke baare me lecture mat do, seedha jawab do.'
         r=model.generate_content(p)
         return {'answer':r.text}
     except Exception as e: return {'answer':'Error: '+str(e)[:400]}
